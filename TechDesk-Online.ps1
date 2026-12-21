@@ -1,4 +1,4 @@
-﻿#Requires -Version 3.0
+# TechDesk Pro (Online / All-in-One PowerShell Edition, PS 3.0+)
 <#
   TechDesk Pro (Online / All-in-One PowerShell Edition)
   Run online: irm <YOUR_RAW_URL> | iex
