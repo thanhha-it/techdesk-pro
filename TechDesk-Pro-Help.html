@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechDesk Pro — Tài Liệu Hướng Dẫn Toàn Tập (.CHM Style)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --sidebar-bg: #0f172a;
+    --sidebar-hover: #1e293b;
+    --sidebar-active: #1d4ed8;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --green: #15803d;
+    --amber: #b45309;
+    --red: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg); color: var(--text);
+    display: flex; flex-direction: column; height: 100vh; overflow: hidden;
+  }
+  .topbar {
+    background: linear-gradient(90deg, #0b1120, #1e3a8a);
+    color: #fff; padding: 10px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 2px solid #38bdf8; flex-shrink: 0;
+  }
+  .topbar h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .2px; }
+  .topbar .meta { font-size: 12px; color: #bae6fd; }
+  .topbar button {
+    background: #0284c7; color: #fff; border: none; border-radius: 5px;
+    padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .topbar button:hover { background: #0369a1; }
+
+  .shell { display: flex; flex: 1; min-height: 0; }
+
+  /* Left CHM Tree Pane */
+  .toc {
+    width: 300px; background: var(--sidebar-bg); color: #e2e8f0;
+    display: flex; flex-direction: column; border-right: 1px solid #334155; flex-shrink: 0;
+  }
+  .search-box { padding: 10px; border-bottom: 1px solid #1e293b; }
+  .search-box input {
+    width: 100%; padding: 7px 10px; border-radius: 5px; border: 1px solid #334155;
+    background: #1e293b; color: #f8fafc; font-size: 13px; outline: none;
+  }
+  .search-box input:focus { border-color: #38bdf8; }
+  .toc-list { flex: 1; overflow-y: auto; padding: 8px 6px 18px; }
+  .toc-group {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .6px; color: #38bdf8; padding: 10px 10px 4px;
+  }
+  .toc-group.repair { color: #facc15; }
+  .toc-group.backup { color: #4ade80; }
+  .toc-item {
+    display: block; width: 100%; text-align: left; background: transparent;
+    border: none; color: #cbd5e1; padding: 7px 12px; border-radius: 5px;
+    font-size: 13px; cursor: pointer; transition: .12s;
+  }
+  .toc-item:hover { background: var(--sidebar-hover); color: #fff; }
+  .toc-item.active { background: var(--sidebar-active); color: #fff; font-weight: 600; }
+
+  /* Right Content Pane */
+  .content {
+    flex: 1; overflow-y: auto; padding: 24px 32px; background: var(--bg);
+  }
+  .topic { display: none; max-width: 920px; background: var(--card); padding: 26px 30px; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(15,23,42,.05); }
+  .topic.active { display: block; }
+  .topic h2 { margin-top: 0; font-size: 22px; color: #0c4a6e; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+  .topic h3 { font-size: 15px; color: #1e3a8a; margin: 18px 0 6px; }
+  .topic p, .topic li { font-size: 14px; line-height: 1.6; color: #1e293b; }
+  .topic ul, .topic ol { padding-left: 20px; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
+    background: #e0f2fe; color: #0369a1; margin-right: 6px; vertical-align: middle;
+  }
+  .badge.warn { background: #fef3c7; color: #b45309; }
+  .badge.ok { background: #dcfce7; color: #15803d; }
+  .callout {
+    background: #f8fafc; border-left: 4px solid var(--accent); padding: 10px 14px;
+    border-radius: 0 6px 6px 0; margin: 14px 0; font-size: 13.5px;
+  }
+  .callout.warn { background: #fffbeb; border-left-color: #d97706; }
+  .callout.ok { background: #f0fdf4; border-left-color: #16a34a; }
+  code {
+    background: #e2e8f0; color: #0f172a; padding: 2px 6px; border-radius: 4px;
+    font-family: Consolas, monospace; font-size: 12.5px;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px;
+    font-family: Consolas, monospace; font-size: 12.5px; overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  th { background: #f1f5f9; color: #0f172a; }
+
+  @media print {
+    .topbar, .toc { display: none !important; }
+    .content { padding: 0; overflow: visible; }
+    .topic { display: block !important; border: none; box-shadow: none; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <h1>TechDesk Pro — Tài Liệu Hướng Dẫn Tính Năng (Help Manual)</h1>
+    <div class="meta">Mai Thanh Hà (0923137999) • Zalo: 0923137999 • Email: maithanhha.it@gmail.com • FB: maithanhha.9x</div>
+  </div>
+  <button onclick="window.print()">In / Lưu PDF Toàn Tập</button>
+</div>
+
+<div class="shell">
+  <aside class="toc">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Tìm nhanh tính năng (VD: BIOS, Printer, Zalo...)" oninput="filterToc()">
+    </div>
+    <div class="toc-list" id="tocList">
+      <div class="toc-group">TỔNG QUAN</div>
+      <button class="toc-item active" data-id="intro">Giới thiệu &amp; Cách chạy</button>
+      <button class="toc-item" data-id="export">Xuất Báo Cáo (TXT/WORD/PDF/Zalo)</button>
+
+      <div class="toc-group">KIỂM TRA HỆ THỐNG (DIAGNOSTICS)</div>
+      <button class="toc-item" data-id="diag-hw">1. Phần Cứng &amp; SSD</button>
+      <button class="toc-item" data-id="diag-lic">2. Bản Quyền Win &amp; Office</button>
+      <button class="toc-item" data-id="diag-all">3. Quét Toàn Bộ</button>
+      <button class="toc-item" data-id="diag-bsod">4. BSOD &amp; QR</button>
+      <button class="toc-item" data-id="diag-drv">5. Driver &amp; OEM</button>
+      <button class="toc-item" data-id="diag-bl">6. BitLocker</button>
+      <button class="toc-item" data-id="diag-periph">7. Test Ngoại Vi &amp; Ổ Cứng (11 mục)</button>
+      <button class="toc-item" data-id="diag-wifi">8. Xem Pass Wi-Fi</button>
+
+      <div class="toc-group repair">SỬA NHANH / QUICK REPAIR</div>
+      <button class="toc-item" data-id="fix-sfc">Sửa Win (SFC/DISM)</button>
+      <button class="toc-item" data-id="fix-net">Reset Mạng / DNS</button>
+      <button class="toc-item" data-id="fix-print">Fix Máy In &amp; Driver</button>
+      <button class="toc-item" data-id="fix-clean">Dọn Rác Ổ C</button>
+      <button class="toc-item" data-id="fix-opt">Tối Ưu Win</button>
+      <button class="toc-item" data-id="fix-zalo">Chuyển Zalo Ổ Khác</button>
+      <button class="toc-item" data-id="fix-tb">Chuyển Thunderbird Ổ Khác</button>
+      <button class="toc-item" data-id="fix-rdp">Fix Lỗi Remote Desktop</button>
+      <button class="toc-item" data-id="fix-store">Fix MS Store &amp; App UWP</button>
+      <button class="toc-item" data-id="fix-downgrade">Hạ Win về Key BIOS OEM</button>
+      <button class="toc-item" data-id="fix-bios">Vào BIOS / Boot</button>
+
+      <div class="toc-group backup">SAO LƯU &amp; PHỤC HỒI</div>
+      <button class="toc-item" data-id="bk-full">Full Backup (Trước Cài Win)</button>
+      <button class="toc-item" data-id="bk-outlook">Backup Outlook (2003 - 365)</button>
+      <button class="toc-item" data-id="bk-ost">OST -&gt; PST</button>
+      <button class="toc-item" data-id="bk-sql">Backup SQL Server</button>
+      <button class="toc-item" data-id="bk-drv">Backup Driver</button>
+      <button class="toc-item" data-id="bk-app">Backup AppData &amp; Key</button>
+      <button class="toc-item" data-id="bk-web">Backup Web &amp; Pass</button>
+      <button class="toc-item" data-id="bk-restore">Restore Sau Cài Win</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <section class="topic active" id="intro">
+      <h2>Giới thiệu TechDesk Pro &amp; Cách Chạy</h2>
+      <p><span class="badge ok">Song ngữ EN | VI</span><span class="badge">Windows 10/11 &amp; Windows Server</span></p>
+      <p><strong>TechDesk Pro</strong> là bộ công cụ kiểm tra phần cứng, kiểm toán bản quyền Microsoft, sửa lỗi Windows nhanh và sao lưu/phục hồi dữ liệu chuyên sâu dành cho kỹ thuật viên IT Helpdesk.</p>
+      <h3>1. Hai hình thức chạy</h3>
+      <ul>
+        <li><strong>Bản Offline (<code>TechDesk-Pro.exe</code>):</strong> Chạy trực tiếp trên USB cứu hộ hoặc máy khách. Mã nguồn được mã hóa AES-256 + bảo vệ IL bằng Obfuscar.</li>
+        <li><strong>Bản Online không cần file .exe (<code>TechDesk-Online.ps1</code>):</strong> Mở <strong>PowerShell (Admin)</strong> và chạy 1 dòng lệnh để nạp giao diện trực tiếp vào RAM:
+          <pre>irm https://raw.githubusercontent.com/thanhha-it/techdesk-pro/main/TechDesk-Online.ps1 | iex</pre>
+          Trên Windows Server (PowerShell 4.0), thêm TLS 1.2 ở đầu lệnh:
+          <pre>[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/thanhha-it/techdesk-pro/main/TechDesk-Online.ps1 | iex</pre>
+        </li>
+      </ul>
+      <div class="callout">Khi mở ứng dụng sẽ hiện hộp thoại chọn ngôn ngữ <strong>English</strong> hoặc <strong>Tiếng Việt</strong>. Toàn bộ giao diện, tiến trình và báo cáo xuất ra đều đồng bộ theo ngôn ngữ đã chọn.</div>
+    </section>
+
+    <section class="topic" id="export">
+      <h2>Xuất Báo Cáo &amp; Tóm Tắt Nhanh</h2>
+      <p>Thanh công cụ phía dưới màn hình cho phép lưu và chia sẻ kết quả ngay sau khi quét:</p>
+      <table>
+        <tr><th>Nút</th><th>Chức năng</th></tr>
+        <tr><td><code>Copy Tóm Tắt Zalo</code></td><td>Copy nhanh thông tin cấu hình chính, tình trạng bản quyền Win/Office để dán gửi khách qua Zalo.</td></tr>
+        <tr><td><code>[1] Xuất TEXT</code></td><td>Lưu file báo cáo <code>.txt</code> chuẩn UTF-8.</td></tr>
+        <tr><td><code>[2] Xuất WORD</code></td><td>Xuất file báo cáo định dạng Word (<code>.doc</code>/HTML tương thích MS Word).</td></tr>
+        <tr><td><code>[3] Xuất PDF</code></td><td>Xuất trực tiếp file <code>.pdf</code> chuyên nghiệp có bảng màu, badge kết luận và đầy đủ thông số phần cứng/bản quyền.</td></tr>
+        <tr><td><code>[4] Xuất TẤT CẢ</code></td><td>Xuất cùng lúc cả 3 định dạng TXT, WORD và PDF.</td></tr>
+        <tr><td><code>Mở thư mục Report</code></td><td>Mở nhanh thư mục chứa báo cáo (<code>Report\</code> cạnh file EXE hoặc <code>Desktop\TechDesk_Report</code> với bản Online).</td></tr>
+      </table>
+    </section>
+
+    <section class="topic" id="diag-hw">
+      <h2>1. Phần Cứng &amp; SSD</h2>
+      <p>Quét nhanh toàn bộ phần cứng cốt lõi của Laptop/PC/Server:</p>
+      <ul>
+        <li><strong>Ổ cứng &amp; S.M.A.R.T:</strong> Hiển thị loại ổ (NVMe M.2 PCIe, SATA SSD, HDD), dung lượng, % sức khỏe còn lại, nhiệt độ, tổng giờ bật (Uptime), số lần bật, tổng dữ liệu Đọc/Ghi (TB) và lỗi Đọc/Ghi.</li>
+        <li><strong>RAM:</strong> Loại DDR, dung lượng từng khe, Bus (MHz), hãng sản xuất và Serial Number.</li>
+        <li><strong>CPU, Mainboard, BIOS, GPU, Màn hình:</strong> Model, số nhân/luồng, phiên bản BIOS, VRAM card đồ họa.</li>
+        <li><strong>Pin Laptop:</strong> Đọc dung lượng thiết kế vs dung lượng sạc đầy thực tế từ WMI (<code>BatteryStaticData</code>, <code>BatteryFullChargedCapacity</code>), số chu kỳ sạc và độ chai pin.</li>
+      </ul>
+    </section>
+
+    <section class="topic" id="diag-lic">
+      <h2>2. Bản Quyền Win &amp; Office</h2>
+      <p>Kiểm toán sâu bản quyền Windows &amp; Microsoft Office, đồng bộ 100% giữa màn hình và báo cáo Word/PDF:</p>
+      <ul>
+        <li><strong>Giải mã Edition của Key BIOS OEM:</strong> Đọc <code>OA3xOriginalProductKey</code> và giải mã <code>OA3xOriginalProductKeyDescription</code> để chỉ rõ key trong mainboard là <em>Windows Home Single Language</em>, <em>Home</em>, <em>Pro</em>, <em>Education</em> hay <em>Enterprise</em>.</li>
+        <li><strong>Phát hiện lệch Key BIOS vs Windows đang cài:</strong> Nếu máy có key BIOS Home Single Language nhưng đang cài Windows Pro bằng key khác, hệ thống sẽ cảnh báo rõ <strong>Khác Key OEM BIOS</strong> kèm tên phiên bản và 5 ký tự cuối của key BIOS.</li>
+        <li><strong>Phát hiện Crack / Massgrave / Ohook / KMS lậu:</strong> Kiểm tra <code>sppc.dll</code> (Ohook Office), tác vụ/service kích hoạt lậu, và địa chỉ KMS Server đáng ngờ (ví dụ <code>kms.digiboy.ir</code>).</li>
+      </ul>
+    </section>
+
+    <section class="topic" id="diag-all">
+      <h2>3. Quét Toàn Bộ</h2>
+      <p>Chạy tổng hợp cả <strong>Phần Cứng &amp; SSD</strong>, <strong>Bản Quyền Win &amp; Office</strong> và <strong>Hệ thống</strong> trong một lần quét duy nhất, đồng thời tạo mã QR tra cứu nhanh và mở khóa toàn bộ nút xuất báo cáo TXT/WORD/PDF.</p>
+    </section>
+
+    <section class="topic" id="diag-bsod">
+      <h2>4. BSOD &amp; QR</h2>
+      <ul>
+        <li>Quét thư mục <code>C:\Windows\Minidump</code> và nhật ký sự kiện Windows (Event Log) để tìm các lần sập màn hình xanh (BSOD), mã lỗi Stop Code và driver nghi ngờ gây lỗi.</li>
+        <li>Cung cấp nút sửa lỗi BSOD nhanh và dọn file Minidump cũ để giải phóng dung lượng.</li>
+      </ul>
+    </section>
+
+    <section class="topic" id="diag-drv">
+      <h2>5. Driver &amp; OEM</h2>
+      <ul>
+        <li>Quét thiết bị đang thiếu driver hoặc báo lỗi (dấu chấm than vàng) qua <code>Win32_PnPEntity</code>.</li>
+        <li>Nhận diện model Mainboard/Laptop và cung cấp link truy cập trang tải Driver chính hãng (Dell, HP, Lenovo, Asus, Acer, MSI, Gigabyte, Asrock...).</li>
+        <li>Hỗ trợ cài driver online hoặc dọn driver lỗi/ghost.</li>
+      </ul>
+    </section>
+
+    <section class="topic" id="diag-bl">
+      <h2>6. BitLocker</h2>
+      <ul>
+        <li>Kiểm tra trạng thái mã hóa BitLocker của từng phân vùng (C:, D:, E:...), trạng thái khóa/mở khóa và trích xuất <strong>Recovery Key (48 số)</strong> nếu có.</li>
+        <li>Tích hợp nút <strong>Mở khóa BitLocker</strong> trực tiếp bằng Password hoặc Recovery Key 48 số.</li>
+      </ul>
+    </section>
+
+    <section class="topic" id="diag-periph">
+      <h2>7. Test Ngoại Vi &amp; Ổ Cứng (11 bài test tương tác)</h2>
+      <p>Mở cửa sổ kiểm tra chuyên sâu 11 hạng mục phần cứng kèm đánh dấu <code>[✓] PASS</code> / <code>[X] FAIL</code> / <code>[O] Untested</code> và xuất báo cáo <code>.txt</code>:</p>
+      <ol>
+        <li><strong>Storage (Health &amp; Speed):</strong> Xem thông số S.M.A.R.T và chạy <strong>Speed Test (64MB)</strong> đo tốc độ Đọc/Ghi thực tế (MB/s).</li>
+        <li><strong>RAM (DDR, Bus, Serial):</strong> Kiểm tra chi tiết từng thanh RAM.</li>
+        <li><strong>LCD Display (Dead Pixel):</strong> Test toàn màn hình với các màu Đỏ, Xanh lá, Xanh dương, Trắng, Đen, Xám để soi điểm chết/hở sáng.</li>
+        <li><strong>Keyboard Test:</strong> Bàn phím trực quan kiểm tra từng phím bấm, phát hiện liệt phím hoặc kẹt phím.</li>
+        <li><strong>Mouse &amp; Touchpad:</strong> Test chuột trái, phải, giữa, cuộn và vẽ đường kiểm tra độ mượt Touchpad.</li>
+        <li><strong>Speakers &amp; Microphone:</strong> Phát âm thanh test kênh Trái/Phải và hiển thị thanh đo độ nhạy Micro theo thời gian thực.</li>
+        <li><strong>Camera (Webcam):</strong> Phát hiện và kiểm tra thiết bị webcam.</li>
+        <li><strong>USB Ports:</strong> Theo dõi cắm/rút thiết bị USB theo thời gian thực.</li>
+        <li><strong>Display Output (HDMI/VGA):</strong> Kiểm tra số lượng màn hình và độ phân giải xuất hình.</li>
+        <li><strong>Wi-Fi &amp; Bluetooth:</strong> Kiểm tra card mạng không dây và kết nối Bluetooth.</li>
+        <li><strong>LAN / Ethernet Port:</strong> Kiểm tra card mạng dây, tốc độ link (100Mbps / 1Gbps) và trạng thái kết nối.</li>
+      </ol>
+    </section>
+
+    <section class="topic" id="diag-wifi">
+      <h2>8. Xem Pass Wi-Fi</h2>
+      <p>Quét toàn bộ hồ sơ Wi-Fi đã lưu trên Windows và hiển thị tên mạng (SSID) kèm mật khẩu rõ (clear-text), giúp lấy lại mật khẩu Wi-Fi cho khách trước khi cài lại máy.</p>
+    </section>
+
+    <section class="topic" id="fix-sfc">
+      <h2>Sửa Win (SFC/DISM)</h2>
+      <p>Chạy lần lượt <code>DISM /Online /Cleanup-Image /RestoreHealth</code> và <code>sfc /scannow</code> để kiểm tra, tải và khôi phục các file hệ thống Windows bị hỏng hoặc thiếu.</p>
+    </section>
+
+    <section class="topic" id="fix-net">
+      <h2>Reset Mạng / DNS</h2>
+      <p>Thực hiện làm mới toàn bộ ngăn xếp mạng Windows (<code>netsh winsock reset</code>, <code>netsh int ip reset</code>, <code>ipconfig /flushdns</code>, giải phóng &amp; cấp lại IP) để sửa lỗi mất mạng, chấm than vàng hoặc lỗi DNS.</p>
+    </section>
+
+    <section class="topic" id="fix-print">
+      <h2>Fix Máy In &amp; Driver</h2>
+      <p>Công cụ xử lý máy in toàn diện (hỗ trợ cả máy in USB/Local, mạng LAN và máy in Share):</p>
+      <ul>
+        <li><strong>Quét &amp; Xóa chọn lọc:</strong> Liệt kê tất cả máy in và driver theo từng hãng để xóa đúng máy in/driver đang bị lỗi hoặc trùng lặp.</li>
+        <li><strong>Fix Kẹt Lệnh In (Print Spooler):</strong> Xóa hàng đợi kẹt trong <code>spool\PRINTERS</code>, đặt <code>RpcAuthnLevelPrivacyEnabled=0</code> (lỗi <code>0x0000011b</code> khi in qua mạng Share), tắt SNMP gây offline ảo và xóa trạng thái <code>WorkOffline</code>.</li>
+        <li><strong>Repair sâu Spooler:</strong> Tự xử lý khi dịch vụ Print Spooler bị đứng ở trạng thái <code>StartPending</code> hoặc tự tắt do xung đột driver DLL.</li>
+      </ul>
+    </section>
+
+    <section class="topic" id="fix-clean">
+      <h2>Dọn Rác Ổ C</h2>
+      <p>Giải phóng dung lượng ổ C: bằng cách xóa thư mục <code>Temp</code> người dùng/hệ thống, <code>Prefetch</code>, Windows Update cache cũ và cache trình duyệt — <strong>cam kết giữ nguyên mật khẩu và dữ liệu đăng nhập đã lưu</strong>.</p>
+    </section>
+
+    <section class="topic" id="fix-opt">
+      <h2>Tối Ưu Win</h2>
+      <p>Tắt các dịch vụ nền ít dùng và tinh chỉnh cấu hình giúp giảm mức chiếm dụng RAM, CPU và ổ đĩa (đặc biệt hiệu quả cho máy văn phòng dùng HDD hoặc RAM thấp).</p>
+    </section>
+
+    <section class="topic" id="fix-zalo">
+      <h2>Chuyển Zalo Ổ Khác</h2>
+      <p>Tự động quét thư mục dữ liệu Zalo (<code>ZaloPC</code>, <code>ZaloData</code>) trong <code>AppData</code>, đóng Zalo an toàn rồi dùng <code>robocopy</code> + <code>mklink /D</code> chuyển sang ổ D/E... giúp nhẹ ổ C mà vẫn giữ nguyên toàn bộ tin nhắn và file.</p>
+    </section>
+
+    <section class="topic" id="fix-tb">
+      <h2>Chuyển Thunderbird Ổ Khác</h2>
+      <p>Di chuyển an toàn toàn bộ thư mục cấu hình và dữ liệu email Mozilla Thunderbird sang ổ đĩa khác bằng <code>robocopy</code> + <code>mklink /D</code>.</p>
+    </section>
+
+    <section class="topic" id="fix-rdp">
+      <h2>Fix Lỗi Remote Desktop</h2>
+      <p>Khắc phục lỗi xác thực khi kết nối Remote Desktop (<code>CredSSP</code>, <code>LSA cannot be contacted</code>, NLA):</p>
+      <ul>
+        <li>Cấu hình <code>AllowEncryptionOracle = 2</code>, bật <code>fDenyTSConnections = 0</code>, điều chỉnh <code>UserAuthentication</code> &amp; <code>SecurityLayer</code>.</li>
+        <li>Mở Firewall nhóm Remote Desktop, bật dịch vụ <code>TermService</code> và dọn cache thông tin đăng nhập cũ (<code>TERMSRV/*</code>).</li>
+      </ul>
+    </section>
+
+    <section class="topic" id="fix-store">
+      <h2>Fix MS Store &amp; App UWP</h2>
+      <p>Xử lý triệt để lỗi mở Microsoft Store hoặc app cài từ Store (HP Smart, Photos...) bị đứng im ở màn hình logo trên Windows 10/11:</p>
+      <ol>
+        <li>Tắt các tiến trình Store đang treo và xóa sạch <code>LocalCache</code>.</li>
+        <li>Bật &amp; cấu hình lại 8 dịch vụ nền (<code>AppXSvc</code>, <code>ClipSVC</code>, <code>InstallService</code>, <code>wuauserv</code>, <code>bits</code>, <code>cryptsvc</code>, <code>LicenseManager</code>, <code>TokenBroker</code>).</li>
+        <li>Reset WinHTTP Proxy, tắt <code>ProxyEnable</code> và đồng bộ giờ hệ thống.</li>
+        <li>Cấp lại quyền <code>ALL APPLICATION PACKAGES</code> cho thư mục <code>Packages</code>, đăng ký lại toàn bộ gói Appx/VCLibs/UI.Xaml và chạy <code>wsreset -i</code>.</li>
+      </ol>
+    </section>
+
+    <section class="topic" id="fix-downgrade">
+      <h2>Hạ Win về Key BIOS OEM</h2>
+      <div class="callout warn"><strong>Lưu ý:</strong> Hạ từ Pro về Home / Home Single Language sẽ mất các tính năng của bản Pro (BitLocker, Remote Desktop Host, Join Domain, <code>gpedit.msc</code>).</div>
+      <p>Giúp đưa máy đang cài Windows Pro (không bản quyền hoặc crack) về đúng bản Windows gắn trong BIOS (ví dụ <em>Home Single Language</em>) mà <strong>không mất dữ liệu hay phần mềm</strong>:</p>
+      <ol>
+        <li>Tự đọc BIOS OEM Edition, xóa key Pro/KMS cũ (<code>slmgr /upk</code> &amp; <code>/cpky</code>).</li>
+        <li>Cập nhật <code>EditionID</code> &amp; <code>ProductName</code> trong Registry khớp với BIOS.</li>
+        <li>Cho phép chọn file <code>.ISO</code> Windows (tự mount và mở <code>setup.exe</code>) để cài đè giữ nguyên tệp &amp; ứng dụng (<em>Keep personal files and apps</em>). Không khởi động lại trước khi chạy <code>setup.exe</code>.</li>
+      </ol>
+    </section>
+
+    <section class="topic" id="fix-bios">
+      <h2>Vào BIOS / Boot</h2>
+      <p>Hỗ trợ khởi động lại máy vào thẳng màn hình <strong>UEFI BIOS Setup</strong> hoặc <strong>Boot Menu / USB cứu hộ</strong> mà không cần canh bấm phím tắt (F2/F12/Del) khi khởi động.</p>
+    </section>
+
+    <section class="topic" id="bk-full">
+      <h2>Full Backup (Trước Cài Win)</h2>
+      <p>Thực hiện sao lưu tổng hợp một chạm trước khi cài lại Windows: bao gồm Outlook, dữ liệu phần mềm quan trọng trong AppData, bản quyền/Key, Bookmark &amp; mật khẩu Web, Driver... sang ổ đĩa D/E an toàn.</p>
+    </section>
+
+    <section class="topic" id="bk-outlook">
+      <h2>Backup Outlook (2003 - Office 365)</h2>
+      <ul>
+        <li>Hiển thị vị trí file <code>.pst</code> / <code>.ost</code> hiện tại.</li>
+        <li>Cho phép chọn sao lưu: <strong>Backup Data</strong> (file <code>.pst</code> trên ổ C:, tự bỏ qua nếu đã nằm ở D/E/F), <strong>Backup Profile</strong>, <strong>Backup Rules</strong> hoặc <strong>Backup Tất cả</strong> (sao chép an toàn, không xóa file gốc).</li>
+      </ul>
+    </section>
+
+    <section class="topic" id="bk-ost">
+      <h2>OST -&gt; PST</h2>
+      <p>Tự động quét profile Outlook hoặc cho phép chọn trực tiếp file <code>.ost</code> để chuyển đổi sang định dạng <code>.pst</code> dự phòng, giúp mở lại toàn bộ email cũ sau khi cài lại Windows.</p>
+    </section>
+
+    <section class="topic" id="bk-sql">
+      <h2>Backup SQL Server</h2>
+      <p>Tự động phát hiện các instance Microsoft SQL Server đang cài trên máy và sao lưu toàn bộ database sang thư mục <code>Backup_SQL</code> trên ổ đĩa đích được chọn.</p>
+    </section>
+
+    <section class="topic" id="bk-drv">
+      <h2>Backup Driver</h2>
+      <p>Xuất toàn bộ driver phần cứng đang hoạt động ổn định trên Windows ra thư mục riêng, giúp nạp lại nhanh chóng sau khi cài mới Windows.</p>
+    </section>
+
+    <section class="topic" id="bk-app">
+      <h2>Backup AppData &amp; Key</h2>
+      <p>Sao lưu dữ liệu các phần mềm quan trọng trong <code>%AppData%</code> (đặc biệt các phần mềm Thuế, Hải quan, HTKK, kế toán FAST, Zalo, Thunderbird...) cùng thông tin key bản quyền Windows/Office/phần mềm.</p>
+    </section>
+
+    <section class="topic" id="bk-web">
+      <h2>Backup Web &amp; Pass</h2>
+      <p>Sao lưu danh sách trang yêu thích (Bookmarks/Favorites), mật khẩu đã lưu trên trình duyệt và hồ sơ duyệt web sang ổ dự phòng.</p>
+    </section>
+
+    <section class="topic" id="bk-restore">
+      <h2>Restore Sau Cài Win</h2>
+      <p>Phục hồi lại các dữ liệu đã sao lưu sau khi cài mới Windows: khôi phục Bookmark/mật khẩu Web, liên kết lại dữ liệu Zalo &amp; Thunderbird từ ổ D/E, nhập lại cấu hình Outlook/Driver nhanh chóng.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+  const items = Array.from(document.querySelectorAll('.toc-item'));
+  const topics = Array.from(document.querySelectorAll('.topic'));
+
+  items.forEach(btn => {
+    btn.addEventListener('click', () => {
+      items.forEach(b => b.classList.remove('active'));
+      topics.forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const target = document.getElementById(btn.dataset.id);
+      if (target) target.classList.add('active');
+    });
+  });
+
+  function filterToc() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    items.forEach(btn => {
+      const topic = document.getElementById(btn.dataset.id);
+      const hit = !q || btn.textContent.toLowerCase().includes(q) || (topic && topic.textContent.toLowerCase().includes(q));
+      btn.style.display = hit ? 'block' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechDesk Pro — IT Audit &amp; Helpdesk Toolkit | Download</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+  :root {
+    --page-bg: #eef2f6;
+    --shell-bg: #ffffff;
+    --sidebar-bg: #0f172a;
+    --sidebar-text: #cbd5e1;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --blue: #0284c7;
+    --blue-dark: #0369a1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--page-bg); color: var(--text); line-height: 1.6;
+  }
+  .shell {
+    max-width: 1160px; margin: 22px auto; display: flex; min-height: 680px;
+    background: var(--shell-bg); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .08); border: 1px solid var(--border);
+  }
+
+  /* Left Sidebar */
+  .sidebar {
+    width: 252px; background: var(--sidebar-bg); color: var(--sidebar-text);
+    padding: 24px 16px; flex-shrink: 0; display: flex; flex-direction: column;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px; padding-bottom: 18px;
+    border-bottom: 1px solid #1e293b; margin-bottom: 16px;
+  }
+  .brand-icon {
+    width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, #22c55e, #0284c7);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 16px; letter-spacing: .5px;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, .35);
+  }
+  .brand h1 { margin: 0; font-size: 16.5px; color: #f8fafc; font-weight: 700; }
+  .brand span { font-size: 11.5px; color: #94a3b8; display: block; margin-top: 1px; }
+
+  .nav { display: flex; flex-direction: column; gap: 4px; }
+  .nav-btn, .nav a {
+    display: flex; align-items: center; width: 100%; text-align: left;
+    padding: 10px 12px; border-radius: 7px; border: none; background: transparent;
+    color: #cbd5e1; text-decoration: none; font-family: inherit;
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+    border-left: 3px solid transparent; transition: .15s;
+  }
+  .nav-btn:hover, .nav a:hover { background: #1e293b; color: #fff; }
+  .nav-btn.active {
+    background: rgba(2, 132, 199, .2); color: #38bdf8; border-left-color: #38bdf8;
+  }
+
+  .lang-btn {
+    margin-top: 18px; width: 100%; padding: 8px 10px; border-radius: 7px;
+    border: 1px solid #334155; background: #1e293b; color: #f1f5f9;
+    cursor: pointer; font-weight: 600; font-size: 12.5px; transition: .15s;
+  }
+  .lang-btn:hover { background: #334155; }
+
+  .side-info {
+    margin-top: auto; padding-top: 16px; border-top: 1px solid #1e293b;
+    font-size: 12px; color: #94a3b8; line-height: 1.7;
+  }
+  .side-info strong { color: #e2e8f0; }
+
+  /* Main Content (Dynamic View Switching) */
+  .main { flex: 1; padding: 32px 40px; min-width: 0; display: flex; flex-direction: column; }
+  .page { display: none; animation: fadeIn .18s ease-out; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Hero Banner */
+  .hero {
+    background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+    border: 1px solid #bbf7d0; border-radius: 12px; padding: 26px 28px;
+    display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+    margin-bottom: 24px;
+  }
+  .ver-pill {
+    display: inline-block; background: #dcfce7; color: #15803d;
+    font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid #86efac; margin-bottom: 8px;
+  }
+  .hero h2 { margin: 0 0 8px; font-size: 25px; color: #0f172a; letter-spacing: -.3px; }
+  .hero p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .dl-card {
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
+    padding: 16px 18px; text-align: center; min-width: 245px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+  }
+  .dl-btn {
+    display: block; background: var(--green); color: #fff; text-decoration: none;
+    padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 15px;
+    box-shadow: 0 3px 10px rgba(22, 163, 74, .28); transition: .15s;
+  }
+  .dl-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .dl-meta { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+
+  .sec-title {
+    font-size: 20px; font-weight: 700; color: #0c4a6e;
+    border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin: 0 0 18px;
+  }
+
+  /* Download Table */
+  .dl-table {
+    width: 100%; border-collapse: collapse; font-size: 13.5px;
+    border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  }
+  .dl-table th, .dl-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+  .dl-table th { background: #f8fafc; color: #334155; font-weight: 700; font-size: 12.5px; text-transform: uppercase; letter-spacing: .3px; }
+  .dl-table tr:last-child td { border-bottom: none; }
+  .sha-wrap { display: flex; align-items: center; gap: 8px; }
+  .sha-short { font-family: Consolas, monospace; font-size: 12px; color: #475569; background: #f1f5f9; padding: 3px 7px; border-radius: 4px; }
+  .btn-copy {
+    border: 1px solid #cbd5e1; background: #fff; color: #0f172a; border-radius: 4px;
+    padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .btn-copy:hover { background: #e2e8f0; }
+  .btn-sm {
+    display: inline-block; padding: 7px 15px; border-radius: 6px; background: var(--blue);
+    color: #fff; text-decoration: none; font-weight: 700; font-size: 12.5px;
+  }
+  .btn-sm:hover { background: var(--blue-dark); }
+
+  /* Feature Grid */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card {
+    border: 1px solid var(--border); border-top: 3px solid var(--blue);
+    border-radius: 8px; padding: 16px 18px; background: #fafbfc;
+  }
+  .card.c-green { border-top-color: #16a34a; }
+  .card.c-amber { border-top-color: #d97706; }
+  .card.c-purple { border-top-color: #7c3aed; }
+  .card h4 { margin: 0 0 6px; color: #0f172a; font-size: 14.5px; }
+  .card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  /* Changelog */
+  .chg-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .chg-list li {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 8px;
+    padding: 13px 16px; font-size: 13.5px;
+  }
+  .chg-date {
+    display: inline-block; background: #e0f2fe; color: #0369a1; font-weight: 700;
+    font-size: 11.5px; padding: 2px 8px; border-radius: 4px; margin-right: 8px;
+  }
+
+  /* Donate Box */
+  .donate-box {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 26px;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 22px 24px;
+  }
+  .donate-qr {
+    width: 220px; height: auto; border-radius: 10px; border: 1px solid #cbd5e1;
+    background: #fff; padding: 8px; box-shadow: 0 4px 12px rgba(15, 23, 42, .06);
+  }
+
+  /* Contact */
+  .contact-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  .contact-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px;
+    border: 1px solid var(--border); border-radius: 8px; background: #f8fafc;
+    color: #0f172a; text-decoration: none; font-size: 13.5px; font-weight: 600;
+  }
+  .contact-pill:hover { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+
+  @media (max-width: 860px) {
+    .shell { margin: 0; border-radius: 0; flex-direction: column; min-height: 100vh; }
+    .sidebar { width: 100%; }
+    .hero { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    .main { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="logo.svg" alt="TechDesk Pro Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0;">
+      <div>
+        <h1>TechDesk Pro</h1>
+        <span>IT Audit &amp; Helpdesk</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-page="page-home" onclick="showPage('page-home', this)">Home</button>
+      <button class="nav-btn" data-page="page-download" onclick="showPage('page-download', this)">Download (.EXE)</button>
+      <button class="nav-btn" data-page="page-features" onclick="showPage('page-features', this)" data-vi="Tính Năng Nổi Bật" data-en="Key Features">Tính Năng Nổi Bật</button>
+      <button class="nav-btn" data-page="page-help" onclick="showPage('page-help', this)" data-vi="Hướng Dẫn Sử Dụng" data-en="User Guide">Hướng Dẫn Sử Dụng</button>
+      <button class="nav-btn" data-page="page-changelog" onclick="showPage('page-changelog', this)">Changelog</button>
+      <button class="nav-btn" data-page="page-donate" onclick="showPage('page-donate', this)">Donate (QR)</button>
+      <button class="nav-btn" data-page="page-contact" onclick="showPage('page-contact', this)" data-vi="Liên Hệ" data-en="Contact">Liên Hệ</button>
+    </nav>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 English / Tiếng Việt</button>
+    <div class="side-info">
+      <div><strong>Phát triển bởi:</strong> Mai Thanh Hà</div>
+      <div><strong>Hỗ trợ:</strong> Win 10 / 11 &amp; Server</div>
+      <div><strong>Zalo:</strong> 0923137999</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- PAGE: HOME -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div style="display:flex; align-items:flex-start; gap:18px;">
+          <img src="logo.svg" alt="TechDesk Pro" style="width:68px; height:68px; border-radius:14px; flex-shrink:0; box-shadow:0 6px 16px rgba(2,132,199,.22);">
+          <div>
+            <span class="ver-pill">Official Release • v2026.12</span>
+            <h2 data-vi="TechDesk Pro — Bộ Công Cụ IT Helpdesk" data-en="TechDesk Pro — IT Audit &amp; Helpdesk Toolkit">TechDesk Pro — Bộ Công Cụ IT Helpdesk</h2>
+            <p data-vi="Giải pháp tất-cả-trong-một cho kỹ thuật viên IT: Kiểm tra phần cứng &amp; SSD, kiểm toán bản quyền Win/Office (nhận diện BIOS OEM &amp; Crack), test ngoại vi 11 mục, sửa lỗi Windows/Máy in/Store, cấu hình FortiGate CLI và Backup/Restore trước khi cài lại máy."
+               data-en="All-in-one IT technician toolkit: Hardware &amp; S.M.A.R.T audit, Windows/Office license &amp; BIOS OEM verification, 11-module peripheral tester, quick Windows/Printer/Store repairs, FortiGate CLI generator, and pre-reinstall Backup/Restore.">
+               Giải pháp tất-cả-trong-một cho kỹ thuật viên IT: Kiểm tra phần cứng &amp; SSD, kiểm toán bản quyền Win/Office (nhận diện BIOS OEM &amp; Crack), test ngoại vi 11 mục, sửa lỗi Windows/Máy in/Store, cấu hình FortiGate CLI và Backup/Restore trước khi cài lại máy.
+            </p>
+          </div>
+        </div>
+        <div class="dl-card">
+          <a class="dl-btn" href="https://github.com/thanhha-it/techdesk-pro/raw/main/TechDesk-Pro.exe">
+            Download TechDesk-Pro.exe
+          </a>
+          <div class="dl-meta">Win 10 / 11 &amp; Server (x64) • 953 KB</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card c-green">
+          <h4>1. Bản Quyền Win/Office &amp; BIOS OEM</h4>
+          <p>Giải mã đúng phiên bản Windows của Key BIOS (Home SL, Home, Pro...), phát hiện lệch key BIOS, KMS lậu &amp; Ohook, xuất báo cáo Word/PDF/TXT.</p>
+        </div>
+        <div class="card">
+          <h4>2. Test Ngoại Vi &amp; Ổ Cứng (11 mục)</h4>
+          <p>S.M.A.R.T NVMe/SATA, Speed Test 64MB, RAM DDR/Bus/Serial, LCD Dead Pixel, Bàn phím, Chuột, Loa/Mic, Webcam, USB, Wi-Fi, LAN.</p>
+        </div>
+        <div class="card c-amber">
+          <h4>3. Sửa Nhanh Windows, Máy In &amp; Store</h4>
+          <p>DISM/SFC, Reset Mạng, Fix Print Spooler &amp; xóa driver lỗi, Fix MS Store/UWP treo logo, Fix RDP CredSSP, Hạ Win về Key BIOS OEM.</p>
+        </div>
+        <div class="card c-purple">
+          <h4>4. FortiGate CLI &amp; Backup/Restore</h4>
+          <p>Sinh lệnh CLI FortiGate (PPPoE, SSL-VPN, IPsec, VIP) từ popup chỉnh IP/tài khoản; Backup Outlook, OST→PST, SQL, Driver, Thuế/HTKK, Zalo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: DOWNLOAD -->
+    <section class="page" id="page-download">
+      <h3 class="sec-title" data-vi="Tải Về Bản Chính Thức (.EXE)" data-en="Official Download (.EXE)">Tải Về Bản Chính Thức (.EXE)</h3>
+      <p style="color:#475569; font-size:14px; margin-top:0;" data-vi="Phiên bản đóng gói duy nhất file .exe (bảo vệ AES-256 + Obfuscar), chạy trực tiếp không cần cài đặt." data-en="Single portable .exe release (AES-256 + Obfuscar protected), no installation required.">Phiên bản đóng gói duy nhất file .exe (bảo vệ AES-256 + Obfuscar), chạy trực tiếp không cần cài đặt.</p>
+      <table class="dl-table">
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Hệ điều hành</th>
+            <th>Dung lượng</th>
+            <th>SHA-256 Checksum</th>
+            <th>Tải về</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>TechDesk-Pro.exe</strong></td>
+            <td>Windows 10 / 11 &amp; Windows Server</td>
+            <td>976,384 bytes</td>
+            <td>
+              <div class="sha-wrap">
+                <span class="sha-short" title="39b966c5989528c8aeed3456cbca63a2ab071958f0d6823e23b9835924e2ed2c">39b966c5...24e2ed2c</span>
+                <button class="btn-copy" onclick="copyTextVal('39b966c5989528c8aeed3456cbca63a2ab071958f0d6823e23b9835924e2ed2c', this)">Copy SHA-256</button>
+              </div>
+            </td>
+            <td><a class="btn-sm" href="https://github.com/thanhha-it/techdesk-pro/raw/main/TechDesk-Pro.exe">Download</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PAGE: FEATURES -->
+    <section class="page" id="page-features">
+      <h3 class="sec-title" data-vi="Chi Tiết Tính Năng Nổi Bật" data-en="Key Features">Chi Tiết Tính Nổi Bật</h3>
+      <div class="grid">
+        <div class="card c-green">
+          <h4>Kiểm Tra Hệ Thống (8 mục)</h4>
+          <p>Phần cứng &amp; SSD S.M.A.R.T, Bản quyền Win &amp; Office (giải mã BIOS Edition), Quét toàn bộ + QR, BSOD &amp; Minidump, Driver &amp; OEM, BitLocker &amp; Mở khóa, Test Ngoại Vi 11 mục, Xem Pass Wi-Fi.</p>
+        </div>
+        <div class="card c-amber">
+          <h4>Sửa Nhanh / Quick Repair (12 mục)</h4>
+          <p>Sửa Win (SFC/DISM), Reset Mạng/DNS, Fix Máy In &amp; Spooler, Dọn Rác Ổ C, Tối Ưu Win, Chuyển Zalo &amp; Thunderbird sang ổ khác, Fix RDP, Fix MS Store &amp; UWP, Hạ Win về Key BIOS OEM, Cấu Hình FortiGate CLI, Vào BIOS/Boot.</p>
+        </div>
+        <div class="card c-purple">
+          <h4>Sao Lưu &amp; Phục Hồi (8 mục)</h4>
+          <p>Full Backup trước khi cài Win, Backup Outlook (2003–365), Convert OST → PST, Backup SQL Server, Backup Driver, Backup AppData &amp; Key (Thuế, HTKK, FAST...), Backup Web &amp; Pass, Restore sau cài Win.</p>
+        </div>
+        <div class="card">
+          <h4>Xuất Báo Cáo Chuyên Nghiệp</h4>
+          <p>Copy tóm tắt gửi Zalo 1 chạm, Xuất báo cáo TXT, WORD, PDF đồng bộ 100% giữa màn hình kiểm tra và file xuất ra.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: HELP (.CHM) -->
+    <section class="page" id="page-help">
+      <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:8px; margin-bottom:14px;">
+        <h3 style="margin:0; font-size:20px; color:#0c4a6e;" data-vi="Hướng Dẫn Sử Dụng TechDesk Pro" data-en="TechDesk Pro User Guide">Hướng Dẫn Sử Dụng TechDesk Pro</h3>
+        <a class="btn-sm" href="TechDesk-Pro-Help.html" target="_blank" data-vi="Mở Rộng Toàn Màn Hình" data-en="Open Fullscreen">Mở Rộng Toàn Màn Hình</a>
+      </div>
+      <iframe src="TechDesk-Pro-Help.html" title="TechDesk Pro Help" style="width:100%; height:560px; border:1px solid #cbd5e1; border-radius:8px; background:#fff;"></iframe>
+    </section>
+
+    <!-- PAGE: CHANGELOG -->
+    <section class="page" id="page-changelog">
+      <h3 class="sec-title">Changelog — Lịch Sử Cập Nhật</h3>
+      <ul class="chg-list">
+        <li><span class="chg-date">2026-12-22</span> Bổ sung popup <strong>Cấu Hình FortiGate CLI</strong> (PPPoE lên đầu, tự bật sáng ô theo kịch bản, giá trị mẫu chung), nút <strong>Fix MS Store &amp; App UWP</strong>, sửa căn lề icon menu trái, thêm tài liệu hướng dẫn kiểu .CHM.</li>
+        <li><span class="chg-date">2026-12-21</span> Hỗ trợ đầy đủ <strong>Windows Server</strong> (PowerShell 4.0 UTF-8), giải mã phiên bản Key OEM BIOS, thêm công cụ <strong>Hạ Win về Key BIOS OEM</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- PAGE: DONATE -->
+    <section class="page" id="page-donate">
+      <h3 class="sec-title" data-vi="Ủng Hộ Phát Triển (Donate VietQR)" data-en="Support &amp; Donate (VietQR)">Ủng Hộ Phát Triển (Donate VietQR)</h3>
+      <div class="donate-box">
+        <img class="donate-qr" src="https://img.vietqr.io/image/VCB-0121000710686-compact2.png?accountName=MAI%20THANH%20HA" alt="VietQR Vietcombank - Mai Thanh Ha">
+        <div style="flex:1; min-width:230px;">
+          <div style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:6px;" data-vi="Cảm ơn bạn đã sử dụng TechDesk Pro!" data-en="Thank you for using TechDesk Pro!">Cảm ơn bạn đã sử dụng TechDesk Pro!</div>
+          <p style="margin:0 0 14px; font-size:13.5px; color:#475569;" data-vi="Nếu công cụ giúp ích cho công việc kỹ thuật hàng ngày của bạn, bạn có thể quét mã VietQR bên cạnh để ủng hộ tác giả tiếp tục phát triển và cập nhật miễn phí." data-en="If this toolkit saves you time in your daily IT support work, feel free to scan the VietQR code to support ongoing development.">Nếu công cụ giúp ích cho công việc kỹ thuật hàng ngày của bạn, bạn có thể quét mã VietQR bên cạnh để ủng hộ tác giả tiếp tục phát triển và cập nhật miễn phí.</p>
+          <div style="font-size:14px; line-height:1.9; color:#0f172a;">
+            <div><strong>Ngân hàng:</strong> Vietcombank (VCB)</div>
+            <div><strong>Chủ tài khoản:</strong> MAI THANH HÀ</div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+              <span><strong>Số tài khoản:</strong> <code style="background:#e2e8f0; padding:2px 8px; border-radius:4px; font-family:Consolas,monospace; font-weight:700;">0121000710686</code></span>
+              <button class="btn-copy" onclick="copyTextVal('0121000710686', this)">Copy STK</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: CONTACT -->
+    <section class="page" id="page-contact">
+      <h3 class="sec-title" data-vi="Liên Hệ &amp; Hỗ Trợ Kỹ Thuật" data-en="Contact &amp; Support">Liên Hệ &amp; Hỗ Trợ Kỹ Thuật</h3>
+      <p style="color:#475569; font-size:14px; margin-top:0;" data-vi="Mọi góp ý tính năng hoặc hỗ trợ kỹ thuật, vui lòng liên hệ qua các kênh dưới đây:" data-en="For feature requests or technical support, please reach out via:">Mọi góp ý tính năng hoặc hỗ trợ kỹ thuật, vui lòng liên hệ qua các kênh dưới đây:</p>
+      <div class="contact-bar">
+        <a class="contact-pill" href="https://zalo.me/0923137999" target="_blank">Zalo: 0923137999</a>
+        <a class="contact-pill" href="mailto:maithanhha.it@gmail.com">Email: maithanhha.it@gmail.com</a>
+        <a class="contact-pill" href="https://facebook.com/maithanhha.9x" target="_blank">Facebook: maithanhha.9x</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  function showPage(pageId, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const target = document.getElementById(pageId);
+    if (target) target.classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  let isEn = false;
+  function toggleLang() {
+    isEn = !isEn;
+    document.querySelectorAll('[data-vi][data-en]').forEach(el => {
+      el.innerHTML = isEn ? el.getAttribute('data-en') : el.getAttribute('data-vi');
+    });
+  }
+
+  function copyTextVal(val, btn) {
+    navigator.clipboard.writeText(val).then(() => {
+      const old = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = old, 1500);
+    });
+  }
+</script>
+</body>
+</html>
