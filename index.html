@@ -3,8 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TechDesk Pro — IT Audit &amp; Helpdesk Toolkit | Download</title>
+<title>TechDesk Pro — Bộ Công Cụ IT Audit, Test Phần Cứng &amp; Sửa Lỗi Windows | Download</title>
+<meta name="description" content="TechDesk Pro là bộ công cụ miễn phí cho kỹ thuật viên IT: Kiểm tra bản quyền Windows/Office &amp; BIOS OEM, test SSD S.M.A.R.T, test ngoại vi 11 mục, sửa lỗi Windows/Máy in/MS Store, sinh lệnh FortiGate CLI, Backup Outlook/SQL/HTKK.">
+<meta name="keywords" content="TechDesk Pro, kiểm tra bản quyền windows, check key bios oem, test ssd smart, test ngoại vi laptop, sửa lỗi máy in, fortigate cli, backup outlook ost pst, công cụ it helpdesk, Mai Thanh Hà">
+<meta name="author" content="Mai Thanh Hà">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thanhha-it.github.io/techdesk-pro/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TechDesk Pro — Bộ Công Cụ IT Audit &amp; Helpdesk (Free Portable .EXE)">
+<meta property="og:description" content="Kiểm tra bản quyền Win/Office &amp; BIOS OEM, test phần cứng &amp; SSD S.M.A.R.T, sửa nhanh Windows/Máy in/MS Store, Backup/Restore 1 chạm.">
+<meta property="og:url" content="https://thanhha-it.github.io/techdesk-pro/">
+<meta property="og:image" content="https://thanhha-it.github.io/techdesk-pro/logo.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TechDesk Pro — IT Audit &amp; Helpdesk Toolkit">
+<meta name="twitter:description" content="Công cụ IT Helpdesk tất-cả-trong-một cho Windows 10/11 &amp; Server. Tải miễn phí bản Portable .EXE.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TechDesk Pro",
+  "operatingSystem": "Windows 10, Windows 11, Windows Server",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareVersion": "2026.12",
+  "url": "https://thanhha-it.github.io/techdesk-pro/",
+  "downloadUrl": "https://github.com/thanhha-it/techdesk-pro/raw/main/TechDesk-Pro.exe",
+  "author": { "@type": "Person", "name": "Mai Thanh Hà" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" }
+}
+</script>
 <style>
   :root {
     --page-bg: #eef2f6;
@@ -108,6 +135,12 @@
   }
   .dl-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
   .dl-meta { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+  .dl-stats {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+    padding: 4px 10px; border-radius: 999px; background: #f0fdf4;
+    border: 1px solid #bbf7d0; color: #15803d; font-size: 12px; font-weight: 700;
+  }
+  .side-stat { color: #38bdf8; font-weight: 700; }
 
   .sec-title {
     font-size: 20px; font-weight: 700; color: #0c4a6e;
@@ -252,6 +285,8 @@
       <div><strong>Phát triển bởi:</strong> Mai Thanh Hà</div>
       <div><strong>Hỗ trợ:</strong> Win 10 / 11 &amp; Server</div>
       <div><strong>Zalo:</strong> 0923137999</div>
+      <div><strong>Lượt tải:</strong> <span class="side-stat js-dl-count">...</span></div>
+      <div><strong>Lượt truy cập:</strong> <span class="side-stat js-visit-count">...</span></div>
     </div>
   </aside>
 
@@ -271,10 +306,11 @@
           </div>
         </div>
         <div class="dl-card">
-          <a class="dl-btn" href="https://github.com/thanhha-it/techdesk-pro/raw/main/TechDesk-Pro.exe">
+          <a class="dl-btn" href="https://github.com/thanhha-it/techdesk-pro/raw/main/TechDesk-Pro.exe" onclick="trackDownload()">
             Download TechDesk-Pro.exe
           </a>
           <div class="dl-meta">Win 10 / 11 &amp; Server (x64) • 960 KB</div>
+          <div class="dl-stats">⬇ <span class="js-dl-count">...</span> <span data-vi="lượt tải" data-en="downloads">lượt tải</span></div>
         </div>
       </div>
 
@@ -323,7 +359,7 @@
                 <button class="btn-copy" onclick="copyTextVal('159575b98b92fb4766b62059e06b025f7b0cbcb5651f7cec569f050a670df598', this)">Copy SHA-256</button>
               </div>
             </td>
-            <td data-label="Tải về"><a class="btn-sm" href="https://github.com/thanhha-it/techdesk-pro/raw/main/TechDesk-Pro.exe">Download</a></td>
+            <td data-label="Tải về"><a class="btn-sm" href="https://github.com/thanhha-it/techdesk-pro/raw/main/TechDesk-Pro.exe" onclick="trackDownload()">Download</a></td>
           </tr>
         </tbody>
       </table>
@@ -365,6 +401,7 @@
     <section class="page" id="page-changelog">
       <h3 class="sec-title">Changelog — Lịch Sử Cập Nhật</h3>
       <ul class="chg-list">
+        <li><span class="chg-date">2026-12-23</span> Sửa lỗi nút <strong>Test Lỗi RAM (mdsched)</strong> không chạy trên tiến trình 32-bit (dùng <code>Sysnative</code>), thêm bộ đếm <strong>Lượt tải &amp; Lượt truy cập</strong> và tối ưu SEO cho trang tải.</li>
         <li><span class="chg-date">2026-12-22</span> Bổ sung popup <strong>Cấu Hình FortiGate CLI</strong> (PPPoE lên đầu, tự bật sáng ô theo kịch bản, giá trị mẫu chung), nút <strong>Fix MS Store &amp; App UWP</strong>, sửa căn lề icon menu trái, thêm tài liệu hướng dẫn kiểu .CHM.</li>
         <li><span class="chg-date">2026-12-21</span> Hỗ trợ đầy đủ <strong>Windows Server</strong> (PowerShell 4.0 UTF-8), giải mã phiên bản Key OEM BIOS, thêm công cụ <strong>Hạ Win về Key BIOS OEM</strong>.</li>
       </ul>
@@ -427,6 +464,44 @@
       setTimeout(() => btn.textContent = old, 1500);
     });
   }
+
+  const COUNTER_NS = 'thanhha-it.github.io';
+  function renderCounter(selector, val) {
+    const text = (typeof val === 'number') ? val.toLocaleString('en-US') : '—';
+    document.querySelectorAll(selector).forEach(el => { el.textContent = text; });
+  }
+
+  function loadCounters() {
+    fetch('https://abacus.jasoncameron.dev/get/' + COUNTER_NS + '/techdesk-pro-downloads')
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && typeof d.value === 'number') renderCounter('.js-dl-count', d.value); else renderCounter('.js-dl-count', null); })
+      .catch(() => renderCounter('.js-dl-count', null));
+
+    const visitHitKey = 'tdp_visited_v1';
+    const visitUrl = sessionStorage.getItem(visitHitKey)
+      ? 'https://abacus.jasoncameron.dev/get/' + COUNTER_NS + '/techdesk-pro-visits'
+      : 'https://abacus.jasoncameron.dev/hit/' + COUNTER_NS + '/techdesk-pro-visits';
+    fetch(visitUrl)
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (d && typeof d.value === 'number') {
+          sessionStorage.setItem(visitHitKey, '1');
+          renderCounter('.js-visit-count', d.value);
+        } else {
+          renderCounter('.js-visit-count', null);
+        }
+      })
+      .catch(() => renderCounter('.js-visit-count', null));
+  }
+
+  function trackDownload() {
+    fetch('https://abacus.jasoncameron.dev/hit/' + COUNTER_NS + '/techdesk-pro-downloads', { keepalive: true })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && typeof d.value === 'number') renderCounter('.js-dl-count', d.value); })
+      .catch(() => {});
+  }
+
+  document.addEventListener('DOMContentLoaded', loadCounters);
 </script>
 </body>
 </html>

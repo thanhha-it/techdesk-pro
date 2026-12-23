@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thanhha-it.github.io/techdesk-pro/sitemap.xml
