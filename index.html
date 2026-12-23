@@ -399,11 +399,27 @@
 
     <!-- PAGE: CHANGELOG -->
     <section class="page" id="page-changelog">
-      <h3 class="sec-title">Changelog — Lịch Sử Cập Nhật</h3>
+      <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:8px; margin-bottom:18px;">
+        <h3 style="margin:0; font-size:20px; color:#0c4a6e;" data-vi="Changelog — Lịch Sử Cập Nhật" data-en="Changelog — Release History">Changelog — Lịch Sử Cập Nhật</h3>
+        <a class="btn-sm" href="https://github.com/thanhha-it/techdesk-pro/blob/main/CHANGELOG.md" target="_blank" data-vi="Xem CHANGELOG.md" data-en="View CHANGELOG.md">Xem CHANGELOG.md</a>
+      </div>
       <ul class="chg-list">
-        <li><span class="chg-date">2026-12-23</span> Sửa lỗi nút <strong>Test Lỗi RAM (mdsched)</strong> không chạy trên tiến trình 32-bit (dùng <code>Sysnative</code>), thêm bộ đếm <strong>Lượt tải &amp; Lượt truy cập</strong> và tối ưu SEO cho trang tải.</li>
-        <li><span class="chg-date">2026-12-22</span> Bổ sung popup <strong>Cấu Hình FortiGate CLI</strong> (PPPoE lên đầu, tự bật sáng ô theo kịch bản, giá trị mẫu chung), nút <strong>Fix MS Store &amp; App UWP</strong>, sửa căn lề icon menu trái, thêm tài liệu hướng dẫn kiểu .CHM.</li>
-        <li><span class="chg-date">2026-12-21</span> Hỗ trợ đầy đủ <strong>Windows Server</strong> (PowerShell 4.0 UTF-8), giải mã phiên bản Key OEM BIOS, thêm công cụ <strong>Hạ Win về Key BIOS OEM</strong>.</li>
+        <li data-vi="<span class='chg-date'>2026-12-23</span> Sửa lỗi nút <strong>Test Lỗi RAM (mdsched)</strong> không chạy trên tiến trình 32-bit (dùng <code>Sysnative</code> với <code>UseShellExecute=false</code> cho cả <code>.exe</code> và <code>irm</code>), thêm bộ đếm <strong>Lượt tải &amp; Lượt truy cập</strong>, tối ưu SEO (<code>sitemap.xml</code>, <code>robots.txt</code>, JSON-LD) và lưu trữ <code>CHANGELOG.md</code>."
+            data-en="<span class='chg-date'>2026-12-23</span> Fixed <strong>Windows Memory Diagnostic (mdsched)</strong> failing on 32-bit WOW64 processes (using <code>Sysnative</code> with <code>UseShellExecute=false</code> for both <code>.exe</code> and <code>irm</code>), added live <strong>Download &amp; Visit counters</strong>, SEO metadata (<code>sitemap.xml</code>, <code>robots.txt</code>, JSON-LD), and <code>CHANGELOG.md</code>.">
+            <span class="chg-date">2026-12-23</span> Sửa lỗi nút <strong>Test Lỗi RAM (mdsched)</strong> không chạy trên tiến trình 32-bit (dùng <code>Sysnative</code> với <code>UseShellExecute=false</code> cho cả <code>.exe</code> và <code>irm</code>), thêm bộ đếm <strong>Lượt tải &amp; Lượt truy cập</strong>, tối ưu SEO (<code>sitemap.xml</code>, <code>robots.txt</code>, JSON-LD) và lưu trữ <code>CHANGELOG.md</code>.
+        </li>
+        <li data-vi="<span class='chg-date'>2026-12-22</span> Bổ sung popup <strong>Cấu Hình FortiGate CLI</strong> (PPPoE lên đầu, tự bật sáng ô theo kịch bản, giá trị mẫu chung), nút <strong>Fix MS Store &amp; App UWP</strong>, sửa căn lề icon menu trái, hoàn thiện <strong>Full Backup 11 mục</strong> &amp; <strong>Restore</strong>, thêm tài liệu hướng dẫn kiểu .CHM."
+            data-en="<span class='chg-date'>2026-12-22</span> Added <strong>FortiGate CLI Configurator</strong> popup (PPPoE first, scenario-based field highlighting), <strong>Fix MS Store &amp; UWP</strong>, aligned sidebar icons, completed <strong>11-item Full Backup &amp; Restore</strong>, and added CHM-style User Guide.">
+            <span class="chg-date">2026-12-22</span> Bổ sung popup <strong>Cấu Hình FortiGate CLI</strong> (PPPoE lên đầu, tự bật sáng ô theo kịch bản, giá trị mẫu chung), nút <strong>Fix MS Store &amp; App UWP</strong>, sửa căn lề icon menu trái, hoàn thiện <strong>Full Backup 11 mục</strong> &amp; <strong>Restore</strong>, thêm tài liệu hướng dẫn kiểu .CHM.
+        </li>
+        <li data-vi="<span class='chg-date'>2026-12-21</span> Hỗ trợ đầy đủ <strong>Windows Server</strong> (PowerShell 4.0 UTF-8), giải mã phiên bản Key OEM BIOS, phát hiện lệch key BIOS / KMS / Ohook, thêm công cụ <strong>Hạ Win về Key BIOS OEM</strong> và đóng gói bảo vệ AES-256 + Obfuscar."
+            data-en="<span class='chg-date'>2026-12-21</span> Full <strong>Windows Server</strong> support (PowerShell 4.0 UTF-8), BIOS OEM edition decoding, BIOS/KMS/Ohook mismatch detection, <strong>Downgrade to BIOS OEM Key</strong> tool, and AES-256 + Obfuscar protection.">
+            <span class="chg-date">2026-12-21</span> Hỗ trợ đầy đủ <strong>Windows Server</strong> (PowerShell 4.0 UTF-8), giải mã phiên bản Key OEM BIOS, phát hiện lệch key BIOS / KMS / Ohook, thêm công cụ <strong>Hạ Win về Key BIOS OEM</strong> và đóng gói bảo vệ AES-256 + Obfuscar.
+        </li>
+        <li data-vi="<span class='chg-date'>2026-12-19</span> Ra mắt <strong>TechDesk Pro v2026.12</strong>: Kiểm tra phần cứng &amp; SSD S.M.A.R.T, Test Ngoại Vi 11 mục, Quét toàn bộ + QR, BSOD, BitLocker, Sửa Win/Mạng/Máy in/RDP, Chuyển Zalo/Thunderbird và xuất báo cáo Zalo/TXT/WORD/PDF."
+            data-en="<span class='chg-date'>2026-12-19</span> Initial release of <strong>TechDesk Pro v2026.12</strong>: Hardware &amp; SSD S.M.A.R.T audit, 11-module Peripheral Tester, Full Scan + QR, BSOD, BitLocker, Windows/Network/Printer/RDP repairs, Zalo/Thunderbird migration, and Zalo/TXT/WORD/PDF reports.">
+            <span class="chg-date">2026-12-19</span> Ra mắt <strong>TechDesk Pro v2026.12</strong>: Kiểm tra phần cứng &amp; SSD S.M.A.R.T, Test Ngoại Vi 11 mục, Quét toàn bộ + QR, BSOD, BitLocker, Sửa Win/Mạng/Máy in/RDP, Chuyển Zalo/Thunderbird và xuất báo cáo Zalo/TXT/WORD/PDF.
+        </li>
       </ul>
     </section>
 
