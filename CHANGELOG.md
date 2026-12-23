@@ -9,6 +9,7 @@ Tài liệu lưu trữ toàn bộ lịch sử cập nhật, tính năng mới v�
 - **Repair File .PST (Outlook ScanPST):** Thêm nút **Repair File .PST (Outlook)** trong nhóm **Sửa Nhanh / Quick Repair**, tự động quét Registry và các thư mục Office (2003–365, x86/x64, Click-to-Run & MSI) để tìm `SCANPST.EXE` (kèm tùy chọn duyệt thủ công nếu cài đường dẫn riêng) và nhắc/đóng Outlook an toàn trước khi sửa file `.pst`.
 
 ### Sửa lỗi (Fixed)
+- **Giải mã phiên bản Key BIOS OEM:** Bổ sung fallback giải mã trực tiếp qua `pidgenx.dll` (`pkeyconfig.xrm-ms` và `pkeyconfig-downlevel.xrm-ms`) khi `OA3xOriginalProductKeyDescription` từ WMI/CIM trả về rỗng (thường gặp với key Windows 8/8.1 OEM hoặc máy đã nâng cấp bản quyền), giúp luôn hiển thị rõ `Bản quyền BIOS: ...`.
 - **Lỗi `[ERR] Get-MpPreference` (0x800106ba):** Bổ sung kiểm tra `Get-Command Get-MpPreference` và `-ErrorAction Stop` trong khối `try/catch` (cùng `-ErrorAction SilentlyContinue` cho `Get-ScheduledTask`) trong `Check-MSLicense.ps1` để không còn hiện dòng đỏ `[ERR]` khi Windows Defender bị tắt hoặc không có trên máy.
 - **Test Lỗi RAM (`mdsched.exe`):** Khắc phục lỗi bấm nút **Test Lỗi RAM (mdsched)** không có phản hồi khi tiến trình chạy ở chế độ 32-bit (WOW64) trên Windows 64-bit. Bổ sung hàm `LaunchSystem32Tool` ưu tiên gọi `Sysnative\mdsched.exe` với `UseShellExecute = false` (kèm fallback qua `Sysnative\cmd.exe` và thông báo lỗi rõ ràng thay vì bỏ qua im lặng). Áp dụng đồng thời cho cả bản `.EXE` và bản `TechDesk-Online.ps1` (`irm`).
 
