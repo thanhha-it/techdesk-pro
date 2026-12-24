@@ -4,6 +4,15 @@ Tài liệu lưu trữ toàn bộ lịch sử cập nhật, tính năng mới v�
 
 ---
 
+## [2026-12-24]
+### Sửa lỗi (Fixed)
+- **Chuyển Zalo sang ổ khác (`ENOENT: mkdir ZaloData`):** Khắc phục lỗi JavaScript khi mở Zalo sau khi chuyển dữ liệu sang ổ `D:\`:
+  - Sửa lỗi thừa dấu ngoặc kép ở lệnh `robocopy.exe` và luôn tạo trước thư mục đích (`New-Item -ItemType Directory`) trước khi copy để tránh tình trạng thư mục rỗng không được tạo trên ổ đích.
+  - Chuyển sang dùng NTFS Directory Junction (`mklink /J`) thay cho `mklink /D` để Electron/Node.js của Zalo tương thích hoàn toàn, và kiểm tra tồn tại cả thư mục đích lẫn link trước khi xóa bản backup.
+  - Tự động phát hiện và sửa lại nếu trước đó đã tạo nhầm liên kết lỗi (dangling symlink).
+
+---
+
 ## [2026-12-23]
 ### Tính năng mới (Added)
 - **Repair File .PST (Outlook ScanPST):** Thêm nút **Repair File .PST (Outlook)** trong nhóm **Sửa Nhanh / Quick Repair**, tự động quét Registry và các thư mục Office (2003–365, x86/x64, Click-to-Run & MSI) để tìm `SCANPST.EXE` (kèm tùy chọn duyệt thủ công nếu cài đường dẫn riêng) và nhắc/đóng Outlook an toàn trước khi sửa file `.pst`.
