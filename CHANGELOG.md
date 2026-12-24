@@ -6,6 +6,9 @@ Tài liệu lưu trữ toàn bộ lịch sử cập nhật, tính năng mới v�
 
 ## [2026-12-24]
 ### Sửa lỗi (Fixed)
+- **Khóa menu & Xóa sạch màn hình khi chuyển mục (`Launcher.cs`):**
+  - Bổ sung 4 nút mới (`btnFixStore`, `btnRepairPst`, `btnDowngradeBios`, `btnFortiGate`) vào `SetScanButtonsEnabled` để toàn bộ menu trái được khóa đồng nhất khi đang quét/thực thi.
+  - Bổ sung `rtbOutput.Clear()`, `rtbOutput.Refresh()` và ẩn cột QR + toàn bộ nút thao tác cũ trong `TriggerAction` (và reset `lblPct` trong `TriggerScan`) để mỗi khi chuyển sang mục khác luôn sạch sẽ trước khi chạy lệnh mới.
 - **Chuyển Zalo sang ổ khác (`ENOENT: mkdir ZaloData`):** Khắc phục lỗi JavaScript khi mở Zalo sau khi chuyển dữ liệu sang ổ `D:\`:
   - Sửa lỗi thừa dấu ngoặc kép ở lệnh `robocopy.exe` và luôn tạo trước thư mục đích (`New-Item -ItemType Directory`) trước khi copy để tránh tình trạng thư mục rỗng không được tạo trên ổ đích.
   - Chuyển sang dùng NTFS Directory Junction (`mklink /J`) thay cho `mklink /D` để Electron/Node.js của Zalo tương thích hoàn toàn, và kiểm tra tồn tại cả thư mục đích lẫn link trước khi xóa bản backup.

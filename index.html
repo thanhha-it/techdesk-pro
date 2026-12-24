@@ -355,8 +355,8 @@
             <td data-label="Dung lượng">994,304 bytes</td>
             <td data-label="SHA-256">
               <div class="sha-wrap">
-                <span class="sha-short" title="6d40c0a62f40bf0f8ed28007f69c79208b89e2f48d11d47836ec4da50e22c6c5">6d40c0a6...0e22c6c5</span>
-                <button class="btn-copy" onclick="copyTextVal('6d40c0a62f40bf0f8ed28007f69c79208b89e2f48d11d47836ec4da50e22c6c5', this)">Copy SHA-256</button>
+                <span class="sha-short" title="b4c35a7daef48b02b61afc5fc54b5b74234330e61f4f0beeab1764ad4360d959">b4c35a7d...360d959</span>
+                <button class="btn-copy" onclick="copyTextVal('b4c35a7daef48b02b61afc5fc54b5b74234330e61f4f0beeab1764ad4360d959', this)">Copy SHA-256</button>
               </div>
             </td>
             <td data-label="Tải về"><a class="btn-sm" href="https://github.com/thanhha-it/techdesk-pro/raw/main/TechDesk-Pro.exe" onclick="trackDownload()">Download</a></td>
@@ -404,9 +404,9 @@
         <a class="btn-sm" href="https://github.com/thanhha-it/techdesk-pro/blob/main/CHANGELOG.md" target="_blank" data-vi="Xem CHANGELOG.md" data-en="View CHANGELOG.md">Xem CHANGELOG.md</a>
       </div>
       <ul class="chg-list">
-        <li data-vi="<span class='chg-date'>2026-12-24</span> Sửa triệt để lỗi <strong>Chuyển Zalo sang ổ khác</strong> (bị lỗi JavaScript <code>ENOENT mkdir ZaloData</code>): sửa lỗi quote thừa ở <code>robocopy</code>, tạo sẵn thư mục đích trước khi copy, chuyển sang dùng <code>mklink /J</code> (Junction) thay cho <code>mklink /D</code> và tự động phát hiện/sửa liên kết lỗi."
-            data-en="<span class='chg-date'>2026-12-24</span> Fixed <strong>Move Zalo Drive</strong> JavaScript <code>ENOENT mkdir ZaloData</code> error: fixed double-quoting in <code>robocopy</code>, pre-create destination folder, switched to NTFS Junction (<code>mklink /J</code>), and auto-repair broken links.">
-            <span class='chg-date'>2026-12-24</span> Sửa triệt để lỗi <strong>Chuyển Zalo sang ổ khác</strong> (bị lỗi JavaScript <code>ENOENT mkdir ZaloData</code>): sửa lỗi quote thừa ở <code>robocopy</code>, tạo sẵn thư mục đích trước khi copy, chuyển sang dùng <code>mklink /J</code> (Junction) thay cho <code>mklink /D</code> và tự động phát hiện/sửa liên kết lỗi.
+        <li data-vi="<span class='chg-date'>2026-12-24</span> Sửa triệt để lỗi <strong>Chuyển Zalo sang ổ khác</strong> (lỗi <code>ENOENT</code>, <code>robocopy</code>, <code>mklink /J</code>, tắt tiến trình <code>*\Zalo\*</code>); bổ sung khóa đủ 4 nút mới trong menu trái khi đang chạy và tự động xóa sạch màn hình log/cột QR cũ khi chuyển sang mục khác."
+            data-en="<span class='chg-date'>2026-12-24</span> Fixed <strong>Move Zalo Drive</strong> (<code>ENOENT</code>, <code>robocopy</code>, <code>mklink /J</code>, kill <code>*\Zalo\*</code>); added 4 missing sidebar buttons to scan lock state and auto-cleared previous log &amp; right QR/action panel when switching tasks.">
+            <span class='chg-date'>2026-12-24</span> Sửa triệt để lỗi <strong>Chuyển Zalo sang ổ khác</strong> (lỗi <code>ENOENT</code>, <code>robocopy</code>, <code>mklink /J</code>, tắt tiến trình <code>*\Zalo\*</code>); bổ sung khóa đủ 4 nút mới trong menu trái khi đang chạy và tự động xóa sạch màn hình log/cột QR cũ khi chuyển sang mục khác.
         </li>
         <li data-vi="<span class='chg-date'>2026-12-23</span> Thêm tính năng <strong>Repair File .PST (Outlook ScanPST)</strong> tự động tìm <code>SCANPST.EXE</code> (Office 2003–365) và đóng Outlook an toàn; bổ sung giải mã phiên bản <strong>Key BIOS OEM</strong> qua <code>pidgenx.dll</code> khi WMI trả về rỗng; sửa lỗi <code>[ERR] Get-MpPreference</code> khi Windows Defender bị tắt; sửa lỗi nút <strong>Test Lỗi RAM (mdsched)</strong> trên tiến trình 32-bit; thêm bộ đếm <strong>Lượt tải &amp; Lượt truy cập</strong>, tối ưu SEO và lưu trữ <code>CHANGELOG.md</code>."
             data-en="<span class='chg-date'>2026-12-23</span> Added <strong>Repair .PST File (Outlook ScanPST)</strong> with auto-detection of <code>SCANPST.EXE</code> (Office 2003–365) and safe Outlook close prompt; added <code>pidgenx.dll</code> fallback to decode <strong>BIOS OEM Key Edition</strong> when WMI returns empty; fixed <code>[ERR] Get-MpPreference</code> when Windows Defender is disabled; fixed <strong>mdsched.exe</strong> on 32-bit WOW64; added live <strong>Download &amp; Visit counters</strong>, SEO metadata, and <code>CHANGELOG.md</code>.">
