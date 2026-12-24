@@ -9,6 +9,7 @@ Tài liệu lưu trữ toàn bộ lịch sử cập nhật, tính năng mới v�
 - **Chuyển Zalo sang ổ khác (`ENOENT: mkdir ZaloData`):** Khắc phục lỗi JavaScript khi mở Zalo sau khi chuyển dữ liệu sang ổ `D:\`:
   - Sửa lỗi thừa dấu ngoặc kép ở lệnh `robocopy.exe` và luôn tạo trước thư mục đích (`New-Item -ItemType Directory`) trước khi copy để tránh tình trạng thư mục rỗng không được tạo trên ổ đích.
   - Chuyển sang dùng NTFS Directory Junction (`mklink /J`) thay cho `mklink /D` để Electron/Node.js của Zalo tương thích hoàn toàn, và kiểm tra tồn tại cả thư mục đích lẫn link trước khi xóa bản backup.
+  - Tắt triệt để mọi tiến trình Zalo (kể cả tiến trình nền theo đường dẫn `*\Zalo\*`) trước khi di chuyển dữ liệu để tránh lỗi khóa file `Access is denied`.
   - Tự động phát hiện và sửa lại nếu trước đó đã tạo nhầm liên kết lỗi (dangling symlink).
 
 ---
