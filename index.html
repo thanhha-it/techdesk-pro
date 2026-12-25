@@ -141,6 +141,17 @@
     border: 1px solid #bbf7d0; color: #15803d; font-size: 12px; font-weight: 700;
   }
   .side-stat { color: #38bdf8; font-weight: 700; }
+  .side-online { color: #4ade80; }
+  .online-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: #22c55e; margin-right: 5px; vertical-align: middle;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, .7); animation: pulseDot 1.8s infinite;
+  }
+  @keyframes pulseDot {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .7); }
+    70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+  }
 
   .sec-title {
     font-size: 20px; font-weight: 700; color: #0c4a6e;
@@ -287,6 +298,7 @@
       <div><strong>Zalo:</strong> 0923137999</div>
       <div><strong>Lượt tải:</strong> <span class="side-stat js-dl-count">...</span></div>
       <div><strong>Lượt truy cập:</strong> <span class="side-stat js-visit-count">...</span></div>
+      <div><strong><span data-vi="Đang online:" data-en="Online now:">Đang online:</span></strong> <span class="online-dot"></span><span class="side-stat side-online js-online-count">1</span></div>
     </div>
   </aside>
 
@@ -522,7 +534,39 @@
       .catch(() => {});
   }
 
-  document.addEventListener('DOMContentLoaded', loadCounters);
+  document.addEventListener('DOMContentLoaded', () => {
+    loadCounters();
+    initOnlinePresence();
+  });
+
+  function initOnlinePresence() {
+    if (!window.supabase || typeof window.supabase.createClient !== 'function') return;
+    try {
+      const sb = window.supabase.createClient(
+        'https://xlsfesbfgmhblpqpscep.supabase.co',
+        'sb_publishable_frYv1YKMT2uwt0xPfCnK2Q_feNR3pQN'
+      );
+      const clientKey = 'u_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now();
+      const room = sb.channel('techdesk-pro-online', {
+        config: { presence: { key: clientKey } }
+      });
+      const updateOnline = () => {
+        const state = room.presenceState();
+        const cnt = Math.max(1, Object.keys(state).length);
+        renderCounter('.js-online-count', cnt);
+      };
+      room.on('presence', { event: 'sync' }, updateOnline);
+      room.on('presence', { event: 'join' }, updateOnline);
+      room.on('presence', { event: 'leave' }, updateOnline);
+      room.subscribe(async (status) => {
+        if (status === 'SUBSCRIBED') {
+          await room.track({ online_at: new Date().toISOString() });
+        }
+      });
+      window.addEventListener('beforeunload', () => { try { room.untrack(); } catch {} });
+    } catch (e) {}
+  }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </body>
 </html>
